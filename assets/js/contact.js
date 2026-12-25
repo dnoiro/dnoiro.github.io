@@ -25,12 +25,12 @@ if (form) {
       if (!response.ok) throw new Error('submission-failed');
       form.reset();
       status.className = 'status success';
-      status.textContent = 'Thank you. Your message was submitted.';
+      status.textContent = 'Message sent. Thank you.';
     } catch (error) {
       status.className = 'status error';
       status.textContent = error.name === 'AbortError'
-        ? 'The request timed out. Your message is still here; please try again.'
-        : 'The message could not be submitted. Your message is still here; please try again.';
+        ? 'Delivery unconfirmed. The request timed out. Your message is still here if you want to try again.'
+        : 'Message not sent. Your message is still here. Please try again.';
     } finally {
       clearTimeout(timeout);
       submitting = false;

@@ -1,9 +1,12 @@
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { preview, withSocialMeta } from './social-meta.mjs';
 
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const root = path.resolve(project, process.argv[2] || '.');
+const syncMeta = process.argv[2] === '--sync-meta';
+const root = syncMeta ? project : path.resolve(project, process.argv[2] || '.');
+const origin = 'https://' + readFileSync(path.join(project, 'CNAME'), 'utf8').trim();
 const excluded = new Set(['.git', '.openai', 'archive', 'dist', 'docs', 'scripts', 'node_modules']);
 const pages = [];
 const styles = [];
@@ -27,8 +30,8 @@ function check(source, reference) {
   let url;
   let target;
   try {
-    url = new URL(reference.replaceAll('&amp;', '&'), `https://site.invalid/${relative}`);
-    if (url.origin !== 'https://site.invalid') return;
+    url = new URL(reference.replaceAll('&amp;', '&'), `${origin}/${relative}`);
+    if (url.origin !== origin) return;
     target = path.resolve(root, '.' + decodeURIComponent(url.pathname));
     if (target !== root && !target.startsWith(root + path.sep)) throw new Error('outside site root');
   } catch (error) {
@@ -55,8 +58,36 @@ function check(source, reference) {
 
 scan(root);
 if (!pages.length) errors.push('No HTML pages found.');
+const image = path.join(root, preview.path);
+if (!existsSync(image) || !statSync(image).isFile()) {
+  errors.push(`Missing ${preview.path}`);
+} else {
+  targets.add(image);
+  const png = readFileSync(image);
+  // The PNG signature and IHDR dimensions must match the published card tags.
+  if (png.length < 24 || png.toString('hex', 0, 8) !== '89504e470d0a1a0a' ||
+      png.readUInt32BE(16) !== preview.width || png.readUInt32BE(20) !== preview.height) {
+    errors.push(`${preview.path}: expected a ${preview.width} × ${preview.height} PNG`);
+  }
+}
+
 for (const page of pages) {
   const html = readFileSync(page, 'utf8');
+  const relative = path.relative(root, page).split(path.sep).join('/');
+  const redirect = html.match(/<meta http-equiv="refresh" content="0; url=([^"]+)">/)?.[1];
+  try {
+    const expected = new URL(redirect || relative.replace(/index\.html$/, ''), origin).href;
+    if (!html.includes(`<link rel="canonical" href="${expected}">`)) {
+      throw new Error(`expected canonical URL ${expected}`);
+    }
+    const updated = withSocialMeta(html);
+    if (updated !== html) {
+      if (syncMeta) writeFileSync(page, updated);
+      else errors.push(`${relative}: stale social tags. Run node scripts/check-site.mjs --sync-meta`);
+    }
+  } catch (error) {
+    errors.push(`${relative}: ${error.message}`);
+  }
   for (const match of html.matchAll(/\b(?:href|src|poster|action)\s*=\s*["']([^"']+)["']/g)) check(page, match[1]);
   for (const match of html.matchAll(/<meta\b[^>]*>/gi)) {
     if (!/http-equiv\s*=\s*["']refresh["']/i.test(match[0])) continue;
