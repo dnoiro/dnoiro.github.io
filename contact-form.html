@@ -7,6 +7,21 @@
   <meta name="description" content="Contact Daniel Pacheco about engineering roles or his projects.">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://danielpacheco.dev/contact-form.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Daniel Pacheco">
+  <meta property="og:title" content="Contact — Daniel Pacheco">
+  <meta property="og:description" content="Contact Daniel Pacheco about engineering roles or his projects.">
+  <meta property="og:url" content="https://danielpacheco.dev/contact-form.html">
+  <meta property="og:image" content="https://danielpacheco.dev/assets/images/portfolio-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Daniel Pacheco, electrical engineering. PCB design and FPGA projects, with a green DP chip.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact — Daniel Pacheco">
+  <meta name="twitter:description" content="Contact Daniel Pacheco about engineering roles or his projects.">
+  <meta name="twitter:image" content="https://danielpacheco.dev/assets/images/portfolio-preview.png">
+  <meta name="twitter:image:alt" content="Daniel Pacheco, electrical engineering. PCB design and FPGA projects, with a green DP chip.">
   <link rel="preload" href="/assets/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/styles.css">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
@@ -24,7 +39,11 @@
   </header>
   <main class="shell" id="main" tabindex="-1">
 
-<header class="page-heading"><h1>Contact</h1><p>For engineering opportunities or questions about my work, use the form below.</p></header>
+<header class="page-heading">
+  <h1>Contact</h1>
+  <p>Use this form to ask about my work or share an engineering opportunity.</p>
+  <p class="meta">All three fields are required.</p>
+</header>
 <form id="contact-form" action="https://formspree.io/f/mlgzzzja" method="POST"><div class="field"><label for="name">Name</label><input id="name" name="name" type="text" required autocomplete="name" maxlength="200"></div><div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email" maxlength="254"></div><div class="field"><label for="message">Message</label><textarea id="message" name="message" required maxlength="10000"></textarea></div><input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-label="Leave this field blank"><button class="button" id="submit-btn" type="submit">Send message</button><p class="status" id="status" role="status" aria-live="polite"></p></form>
   </main>
   <footer class="site-footer shell">

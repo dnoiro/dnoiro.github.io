@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Daniel Pacheco — portfolio preview</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <style>
+    /* Capture at 1200 × 630, 1× scale. Only the PNG is published. */
+    body { width: 1200px; height: 630px; min-height: 0; justify-content: center; padding-left: 80px; position: relative; }
+    h1 { font-size: 84px; text-shadow: 6px 6px var(--pixel-shadow); margin: 0 0 20px; }
+    p { font-size: 40px; font-weight: 500; }
+    .eyebrow { font-size: 26px; margin-bottom: 20px; }
+    .domain { position: absolute; bottom: 60px; font-size: 30px; color: var(--muted); }
+    .domain::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 18px; background: var(--link); box-shadow: 4px 4px var(--pixel-shadow); }
+    svg { position: absolute; right: 0; bottom: 0; color: var(--line); }
+    .pads { stroke: var(--link); }
+  </style>
+</head>
+<body>
+  <p class="eyebrow">ELECTRICAL ENGINEERING</p>
+  <h1>Daniel Pacheco</h1>
+  <p>PCB design &amp; FPGA projects</p>
+  <p class="domain">danielpacheco.dev</p>
+  <svg width="480" height="626" viewBox="-240 -313 480 626" fill="none" stroke="currentColor" stroke-width="6" aria-hidden="true">
+    <defs>
+      <clipPath id="chip"><rect x="-105" y="-105" width="210" height="210"/></clipPath>
+      <g id="traces">
+        <path d="M-72 -100V-174L-128 -230H-200M-36 -100V-202L-84 -250V-332M0 -100V-242M36 -100V-192L114 -270V-332M72 -100V-156L144 -228H196"/>
+        <path d="M-210 -240h20v20h-20zM-10 -262h20v20h-20zM196 -238h20v20h-20z" fill="black"/>
+      </g>
+      <path id="pins" class="pads" stroke-width="10" d="M-72 -105V-135M-36 -105V-135M0 -105V-135M36 -105V-135M72 -105V-135"/>
+    </defs>
+    <use href="#traces"/>
+    <use href="#traces" transform="rotate(180)"/>
+    <path d="M100 -72H153L219 -138H244M100 -36H176L196 -56H244M100 0H244M100 36H182L245 99M100 72H146L217 143H244"/>
+    <path d="M-100 -72H-152L-208 -128V-164M-100 -36H-170L-212 -78M-100 0H-172M-100 36H-170L-212 78M-100 72H-152L-208 128V164"/>
+    <path d="M-218 -184h20v20h-20zM-222 -88h20v20h-20zM-192 -10h20v20h-20zM-222 68h20v20h-20zM-218 164h20v20h-20z" fill="black"/>
+    <use href="#pins"/>
+    <use href="#pins" transform="rotate(90)"/>
+    <use href="#pins" transform="rotate(180)"/>
+    <use href="#pins" transform="rotate(270)"/>
+    <image href="/assets/icons/favicon.svg" x="-120" y="-120" width="240" height="240" clip-path="url(#chip)"/>
+  </svg>
+</body>
+</html>

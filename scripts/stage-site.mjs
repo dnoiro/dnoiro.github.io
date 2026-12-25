@@ -1,6 +1,7 @@
 import { readdir, readFile, mkdir, copyFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { preview } from './social-meta.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
 const pages = [];
@@ -17,6 +18,8 @@ await scan(root);
 const files = new Set(pages);
 // Distribute the license alongside the self-hosted font in preview builds.
 files.add(path.join(root, 'assets', 'fonts', 'OFL.txt'));
+// Social crawlers use absolute image URLs, outside the local asset scan below.
+files.add(path.join(root, preview.path));
 for (const page of pages) {
   const html = await readFile(page, 'utf8');
   for (const match of html.matchAll(/(?:href|src|poster)="([^"]+)"/g)) {
